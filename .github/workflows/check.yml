@@ -1,0 +1,49 @@
+name: Verificar preço
+
+on:
+  schedule:
+    # Fora do minuto 0 e 30, quando o GitHub mais atrasa execuções agendadas.
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+    inputs:
+      teste:
+        description: Enviar uma mensagem de teste no Telegram
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: verificar-preco
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Consultar preço e avisar
+        env:
+          BLIZZARD_CLIENT_ID: ${{ secrets.BLIZZARD_CLIENT_ID }}
+          BLIZZARD_CLIENT_SECRET: ${{ secrets.BLIZZARD_CLIENT_SECRET }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TESTE: ${{ inputs.teste }}
+        run: python3 check_token.py
+
+      - name: Salvar histórico
+        # Mesmo se o Telegram falhar, o preço lido fica guardado.
+        if: always()
+        run: |
+          git add data
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Atualiza preço do token"
+          for tentativa in 1 2 3; do
+            git pull --rebase && git push && exit 0
+            sleep 3
+          done
+          exit 1

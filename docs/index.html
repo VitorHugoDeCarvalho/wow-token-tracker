@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src data:; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+  <title>WoW Token: preço e avisos</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23c98a12'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23fff3cf' stroke-width='2.5'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>WoW Token</h1>
+    <p id="preco" class="preco">Carregando preço</p>
+    <p id="atualizado" class="apoio"></p>
+  </header>
+
+  <main>
+    <section aria-labelledby="t-grafico">
+      <div class="cabeca">
+        <h2 id="t-grafico">Preço em ouro, servidores das Américas</h2>
+        <fieldset class="periodos">
+          <legend class="oculto">Período do gráfico</legend>
+          <label><input type="radio" name="periodo" value="1"><span>24 horas</span></label>
+          <label><input type="radio" name="periodo" value="7" checked><span>7 dias</span></label>
+          <label><input type="radio" name="periodo" value="30"><span>30 dias</span></label>
+          <label><input type="radio" name="periodo" value="365"><span>1 ano</span></label>
+        </fieldset>
+      </div>
+      <div id="grafico" class="grafico"></div>
+      <p id="dica-grafico" class="apoio" hidden>Arraste as alças das faixas no gráfico ou digite os valores abaixo.</p>
+      <details>
+        <summary>Ver preços por dia em tabela</summary>
+        <div class="rolagem">
+          <table>
+            <thead><tr><th scope="col">Dia</th><th scope="col">Menor</th><th scope="col">Maior</th></tr></thead>
+            <tbody id="tabela"></tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+
+    <form id="form" aria-labelledby="t-avisos" novalidate>
+      <h2 id="t-avisos">Quando me avisar</h2>
+      <div id="faixas"></div>
+      <p id="sem-faixas" class="apoio" hidden>Nenhuma faixa ainda. Adicione uma para receber um aviso quando o preço entrar nela.</p>
+      <button type="button" id="adicionar" class="secundario">Adicionar faixa</button>
+
+      <fieldset class="outros">
+        <legend>Outros avisos</legend>
+        <div class="linha">
+          <input type="checkbox" id="menor"><label for="menor">Menor preço dos últimos 7 dias</label>
+        </div>
+        <div class="linha">
+          <input type="checkbox" id="resumo"><label for="resumo">Resumo diário a partir das</label>
+          <select id="hora" aria-label="Hora do resumo diário, horário de Brasília"></select>
+          <span class="apoio">(Brasília)</span>
+        </div>
+        <div class="linha">
+          <label for="intervalo">Repetir o mesmo aviso só depois de</label>
+          <select id="intervalo">
+            <option value="1">1 hora</option><option value="3">3 horas</option><option value="6">6 horas</option>
+            <option value="12">12 horas</option><option value="24">24 horas</option>
+          </select>
+        </div>
+      </fieldset>
+
+      <div class="barra">
+        <button type="submit" id="salvar">Salvar avisos</button>
+        <button type="button" id="acesso" class="texto">Configurar acesso</button>
+        <p id="situacao" role="status"></p>
+      </div>
+    </form>
+  </main>
+
+  <dialog id="dialogo" aria-labelledby="t-acesso">
+    <form id="form-acesso" novalidate>
+      <h2 id="t-acesso">Autorizar esta página a salvar</h2>
+      <p>Suas faixas ficam no seu repositório do GitHub. Para gravar nele, a página precisa de um token seu, guardado só neste navegador.</p>
+      <ol>
+        <li><a id="criar-token" target="_blank" rel="noopener">Crie o token no GitHub</a>.</li>
+        <li>Em “Repository access”, escolha “Only select repositories” e marque <strong id="nome-repo"></strong>.</li>
+        <li>Em “Permissions”, confira se “Contents” está como “Read and write”.</li>
+        <li>Gere o token, copie e cole aqui.</li>
+      </ol>
+      <label for="token">Token do GitHub</label>
+      <input type="password" id="token" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="erro-token" placeholder="github_pat_…">
+      <p id="erro-token" class="erro" role="alert"></p>
+      <div class="barra">
+        <button type="submit">Guardar token</button>
+        <button type="button" id="fechar" class="secundario">Cancelar</button>
+        <button type="button" id="esquecer" class="texto" hidden>Remover token deste navegador</button>
+      </div>
+    </form>
+  </dialog>
+
+  <template id="modelo-faixa">
+    <fieldset class="faixa">
+      <legend class="oculto"></legend>
+      <div class="campo nome"><label>Nome</label><input type="text" data-c="nome" maxlength="40" autocomplete="off"></div>
+      <div class="campo"><label>De (ouro)</label><input type="text" data-c="min" inputmode="numeric" autocomplete="off" placeholder="Sem mínimo"></div>
+      <div class="campo"><label>Até (ouro)</label><input type="text" data-c="max" inputmode="numeric" autocomplete="off" placeholder="Sem máximo"></div>
+      <div class="linha"><input type="checkbox" data-c="ativo"><label>Ativa</label></div>
+      <button type="button" class="texto remover">Remover</button>
+      <p class="erro"></p>
+    </fieldset>
+  </template>
+</body>
+</html>

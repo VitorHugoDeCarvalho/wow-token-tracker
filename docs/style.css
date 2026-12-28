@@ -1,0 +1,115 @@
+@font-face { font-family: "Alegreya Sans"; font-weight: 400; src: url(fonts/alegreya-sans-latin-400-normal.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Alegreya Sans"; font-weight: 700; src: url(fonts/alegreya-sans-latin-700-normal.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Alegreya Sans"; font-weight: 800; src: url(fonts/alegreya-sans-latin-800-normal.woff2) format("woff2"); font-display: swap; }
+
+:root {
+  color-scheme: light dark;
+  --fundo: light-dark(#e9eff0, #0e1f27);
+  --painel: light-dark(#ffffff, #152c36);
+  --tinta: light-dark(#12303b, #e8f0f0);
+  --tinta-2: light-dark(#4c6670, #a3b9bf);
+  --traco: light-dark(#d3dfe1, #28434e);
+  --borda: light-dark(#6b838c, #78939c);
+  --ouro: light-dark(#a86b00, #eeb033);
+  --faixa: light-dark(#00806f, #2cc0ab);
+  --erro: light-dark(#b3261e, #ff9c94);
+  accent-color: var(--faixa);
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0 auto; padding: 2rem clamp(1rem, 4vw, 3rem) 3rem; max-width: 68rem;
+  background: var(--fundo); color: var(--tinta);
+  font: 1.125rem/1.45 "Alegreya Sans", system-ui, sans-serif;
+  font-variant-numeric: lining-nums;
+}
+h1, h2, p { margin: 0; }
+h1 { font-size: 1.375rem; font-weight: 700; }
+h2 { font-size: 1.375rem; font-weight: 700; text-wrap: balance; }
+.preco { font-size: clamp(2.75rem, 9vw, 4.5rem); font-weight: 800; line-height: 1.05; letter-spacing: -.015em; }
+.preco.vazio { font-size: 2rem; }
+.apoio { color: var(--tinta-2); }
+.erro { color: var(--erro); font-weight: 700; }
+.erro:empty { display: none; }
+.oculto { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+a { color: var(--faixa); }
+
+main { display: grid; gap: 2.5rem; margin-top: 2rem; }
+.cabeca { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .75rem 2rem; margin-bottom: .75rem; }
+
+.periodos { display: flex; border: 0; margin: 0; padding: 0; gap: .25rem; }
+.periodos label { position: relative; cursor: pointer; }
+.periodos input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.periodos span { display: block; padding: .4rem .7rem; border-radius: 6px; color: var(--tinta-2); }
+.periodos input:checked + span { background: var(--tinta); color: var(--fundo); font-weight: 700; }
+.periodos input:focus-visible + span { outline: 3px solid var(--faixa); outline-offset: 2px; }
+
+.grafico { position: relative; height: clamp(18rem, 48vh, 26rem); background: var(--painel); border-radius: 10px; margin-bottom: .5rem; }
+.grafico svg { display: block; width: 100%; height: 100%; }
+.grafico text { font: 400 15px "Alegreya Sans", system-ui, sans-serif; font-variant-numeric: lining-nums tabular-nums; fill: var(--tinta-2); }
+.g-grade { stroke: var(--traco); }
+.g-linha { fill: none; stroke: var(--ouro); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.g-ponto { fill: var(--ouro); stroke: var(--painel); stroke-width: 2; }
+.g-faixa rect { fill: var(--faixa); fill-opacity: .14; }
+.g-faixa line { stroke: var(--faixa); stroke-width: 1.5; }
+.grafico .g-faixa text { fill: var(--tinta); font-weight: 700; paint-order: stroke; stroke: var(--painel); stroke-width: 4px; stroke-linejoin: round; }
+.g-faixa.inativa { opacity: .4; }
+.alca { cursor: ns-resize; touch-action: none; }
+.alca rect { fill: var(--faixa); fill-opacity: 1; }
+.alca path { stroke: var(--painel); stroke-width: 1.5; stroke-linecap: round; }
+.alca .toque { fill-opacity: 0; }
+.g-mira { stroke: var(--tinta-2); }
+.g-vazio { position: absolute; inset: 0 5rem; display: grid; place-content: center; text-align: center; pointer-events: none; }
+.balao { position: absolute; top: .75rem; pointer-events: none; background: var(--tinta); color: var(--fundo); padding: .4rem .7rem; border-radius: 6px; line-height: 1.25; white-space: nowrap; }
+.balao strong { display: block; font-size: 1.25rem; }
+
+details { margin-top: .5rem; }
+summary { cursor: pointer; padding: .4rem 0; width: fit-content; }
+.rolagem { max-height: 20rem; overflow: auto; }
+table { border-collapse: collapse; font-variant-numeric: lining-nums tabular-nums; }
+th, td { padding: .35rem 2rem .35rem 0; text-align: right; border-bottom: 1px solid var(--traco); }
+th:first-child, td:first-child { text-align: left; }
+
+.faixa { border: 0; border-bottom: 1px solid var(--borda); margin: 0; padding: 1rem 0; display: grid; grid-template-columns: 1.4fr 1fr 1fr auto auto; gap: .5rem 1rem; align-items: end; }
+.faixa .erro { grid-column: 1 / -1; }
+.faixa .linha { min-height: 48px; }
+.campo { min-width: 0; }
+.campo label, dialog label { display: block; margin-bottom: .2rem; }
+input[type=text], input[type=password], select {
+  font: inherit; color: inherit; background: var(--painel); border: 1px solid var(--borda); border-radius: 6px;
+  min-height: 48px; padding: .5rem .75rem;
+}
+input[type=text], input[type=password] { width: 100%; }
+input::placeholder { color: var(--tinta-2); opacity: 1; }
+input[aria-invalid=true] { border: 2px solid var(--erro); }
+input[type=checkbox] { width: 1.35rem; height: 1.35rem; margin: 0; flex: none; }
+.linha { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .6rem; }
+.linha label { padding: .5rem 0; }
+.outros .linha + .linha { margin-top: .5rem; }
+
+#sem-faixas { padding: .75rem 0 0; }
+#adicionar { margin-top: 1rem; }
+.outros { border: 0; margin: 2rem 0 0; padding: 0; }
+.outros legend { padding: 0; font-weight: 700; }
+
+button { font: inherit; font-weight: 700; min-height: 48px; padding: .5rem 1.25rem; border-radius: 6px; border: 1px solid transparent; background: var(--tinta); color: var(--fundo); cursor: pointer; }
+button:disabled { opacity: .6; cursor: progress; }
+.secundario { background: transparent; color: var(--tinta); border-color: var(--borda); }
+.texto { background: transparent; color: var(--tinta); padding-inline: .5rem; text-decoration: underline; text-underline-offset: 3px; font-weight: 400; }
+button:hover:not(:disabled) { filter: brightness(1.12); }
+:is(button, input, select, summary, a):focus-visible { outline: 3px solid var(--faixa); outline-offset: 2px; }
+.barra { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin-top: 1.5rem; }
+#situacao.falha { color: var(--erro); font-weight: 700; }
+
+dialog { width: min(36rem, calc(100vw - 2rem)); border: 0; border-radius: 10px; padding: 1.75rem; background: var(--painel); color: var(--tinta); }
+dialog::backdrop { background: rgb(6 20 27 / .6); }
+dialog h2 { margin-bottom: .5rem; }
+dialog ol { padding-left: 1.25rem; }
+dialog li { margin-bottom: .35rem; }
+
+@media (max-width: 46rem) {
+  .faixa { grid-template-columns: 1fr 1fr; }
+  .faixa .nome { grid-column: 1 / -1; }
+  .remover { justify-self: end; }
+}
