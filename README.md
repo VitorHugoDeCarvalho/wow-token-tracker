@@ -12,8 +12,10 @@ Você vai juntar quatro valores e guardá-los nos segredos do repositório. Não
 
 1. Entre em https://community.developer.battle.net/access/clients com sua conta Battle.net. Pode ser preciso ativar o autenticador.
 2. Clique em **Create Client**.
-3. Dê um nome, por exemplo `wow-token-tracker`. Se o formulário pedir uma URL de redirecionamento, use `https://localhost`. Em uso pretendido, escreva algo como "acompanhar o preço do WoW Token".
-4. Salve, abra o cliente criado e copie o **Client ID** e o **Client Secret**.
+3. Dê um nome **único entre todos os usuários da Blizzard**, como `seu-apelido-wow-token-4821`. Em "Service URL", marque a opção de que você não tem uma. Se pedir uma URL de redirecionamento, use `http://localhost`. Em uso pretendido, escreva algo como "acompanhar o preço do WoW Token".
+4. Salve, abra o cliente criado e copie o **Client ID** e o **Client Secret**. Eles podem levar até 15 minutos para funcionar.
+
+Se aparecer erro 500 ao salvar, troque o nome por outro mais incomum e tente de novo. É um problema conhecido do site da Blizzard.
 
 ### 2. Bot do Telegram
 
