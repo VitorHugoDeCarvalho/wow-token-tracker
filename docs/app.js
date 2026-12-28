@@ -147,13 +147,21 @@ function desenhar() {
     raiz.append(svg("line", { class: "g-grade", x1: MARGEM.esquerda, x2: direita, y1: y(v), y2: y(v) }));
     raiz.append(svg("text", { x: MARGEM.esquerda - 8, y: y(v) + 5, "text-anchor": "end" }, formatar(v)));
   }
-  const duracao = fim - x0;
-  const formato = duracao <= 2 * DIA ? { hour: "2-digit", minute: "2-digit" } : { day: "2-digit", month: "2-digit" };
-  const marcas = L < 600 ? 3 : 8; // em 7 dias, 8 marcas dão uma por dia
-  for (let i = 0; i < marcas; i++) {
-    const t = x0 + (duracao * i) / (marcas - 1);
-    const ancora = i === 0 ? "start" : i === marcas - 1 ? "end" : "middle";
-    raiz.append(svg("text", { x: x(t), y: A - 10, "text-anchor": ancora }, new Date(t).toLocaleString("pt-BR", formato)));
+  const eixoX = (t, ancora, formato) => raiz.append(svg("text", { x: x(t), y: A - 10, "text-anchor": ancora }, new Date(t).toLocaleString("pt-BR", formato)));
+  const dias = (fim - x0) / DIA;
+  const marcas = L < 600 ? 3 : 8;
+  if (dias <= 2) {
+    for (let i = 0; i < marcas; i++) {
+      eixoX(x0 + ((fim - x0) * i) / (marcas - 1), i === 0 ? "start" : i === marcas - 1 ? "end" : "middle", { hour: "2-digit", minute: "2-digit" });
+    }
+  } else {
+    // Uma marca à meia-noite, a cada N dias.
+    const cada = Math.ceil(dias / marcas);
+    const meiaNoite = new Date(x0);
+    meiaNoite.setHours(24, 0, 0, 0);
+    for (; meiaNoite < fim; meiaNoite.setDate(meiaNoite.getDate() + cada)) {
+      if (x(meiaNoite) < direita - 14) eixoX(+meiaNoite, "middle", { day: "2-digit", month: "2-digit" });
+    }
   }
 
   const limitar = (v) => Math.min(A - MARGEM.base, Math.max(MARGEM.topo, y(v)));
