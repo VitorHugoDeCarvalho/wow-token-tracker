@@ -1,3 +1,8 @@
 {
-  "faixas": {}
+  "faixas": {
+    "271d67cb-456b-494b-a082-4c878fa9b623:200000:299000": {
+      "dentro": false,
+      "avisado_em": null
+    }
+  }
 }
