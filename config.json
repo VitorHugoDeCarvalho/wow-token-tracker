@@ -1,5 +1,13 @@
 {
-  "faixas": [],
+  "faixas": [
+    {
+      "id": "271d67cb-456b-494b-a082-4c878fa9b623",
+      "nome": "200",
+      "min": 200000,
+      "max": 299000,
+      "ativo": true
+    }
+  ],
   "menor_preco_semana": true,
   "intervalo_horas": 6,
   "resumo_diario": {
