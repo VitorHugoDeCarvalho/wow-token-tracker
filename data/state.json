@@ -4,5 +4,9 @@
       "dentro": false,
       "avisado_em": null
     }
+  },
+  "menor": {
+    "preco": 310637,
+    "avisado_em": "2026-12-30T03:30:55+00:00"
   }
 }
